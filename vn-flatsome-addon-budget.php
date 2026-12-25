@@ -1,11 +1,13 @@
 <?php
 /**
  * Plugin Name: VN Budget Shortcode
- * Plugin URI: https://wpmasterynow.com
+ * Plugin URI: https://github.com/vannamhh/budget-shortcode-flatsome
  * Description: Custom shortcode for VN Budget display
  * Version: 1.0.0
- * Author: Van Nam
- * Author URI: https://wpmasterynow.com
+ * Author: Hoang Nam
+ * Author URI: https://github.com/vannamhh
+ * License: GPL-2.0-or-later
+ * License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
  * Text Domain: vn-budget
  */
 
