@@ -1,85 +1,74 @@
 # VN Budget Shortcode
 
-A WordPress plugin that adds a custom budget display shortcode for Flatsome theme's UX Builder.
-
-## Description
-
-VN Budget Shortcode is a WordPress plugin that integrates with the Flatsome theme's UX Builder to provide a customizable budget display element. It's perfect for showing pricing, course durations, and session information in a clean, organized format.
+A WordPress plugin that adds a course price and duration element to the UX Builder, for training sites built with the [Flatsome](https://uxthemes.com) theme.
 
 ## Features
 
-- Fully integrated with Flatsome UX Builder
-- Customizable budget display
-- Responsive design
-- Supports:
-  - Custom subtitle
-  - Price display with VNĐ currency
-  - Session count
-  - Hours per session
-  - Gap adjustment
-  - Custom padding
-  - Visibility controls
-  - CSS class customization
+- **VN Budget** element: shows a subtitle, the price per student in Vietnamese dong (VNĐ) and the course duration.
+- Calculates the total hours from the number of sessions and the hours per session.
+- Options for gap, padding, CSS class and visibility.
+- Also works as a shortcode.
+
+## Requirements
+
+- WordPress
+- Flatsome theme, active. It provides the UX Builder and the styles the element uses.
 
 ## Installation
 
-1. Download the plugin
-2. Upload to your WordPress site
-3. Activate the plugin through the 'Plugins' menu in WordPress
-4. The new element will appear in Flatsome's UX Builder under the 'Content' category
+1. Download this repository and place it in `wp-content/plugins/budget-shortcode-flatsome`.
+2. Activate **VN Budget Shortcode** from the Plugins screen.
 
 ## Usage
 
 ### UX Builder
 
-1. Open Flatsome's UX Builder
-2. Look for "VN Budget" in the Content elements
-3. Drag and drop the element into your page
-4. Customize the following options:
-   - Subtitle
-   - Budget amount
-   - Number of sessions
-   - Hours per session
-   - Gap between elements
-   - Padding
-   - Visibility settings
-   - Custom CSS classes
+1. Open a page in the UX Builder.
+2. Add **VN Budget** from the Content category.
+3. Set the price, sessions and hours.
 
 ### Shortcode
 
-You can also use the shortcode directly:
-
-```php
-[vn_budget 
-    subtitle="Tiêu chuẩn"
-    price="1000000"
-    session="4"
-    hours="3"
-    gap="1.6rem"
-    padding="20px"
-    class="custom-class"
-    visibility=""
-]
+```
+[vn_budget subtitle="Standard" price="1000000" session="4" hours="3"]
 ```
 
-## Requirements
+This shows:
 
-- WordPress 5.0 or higher
-- Flatsome Theme 3.0 or higher
-- PHP 7.0 or higher
+> Standard
+>
+> **1,000,000 VNĐ**/học viên
+>
+> 4 buổi x 3 giờ = 12.0 giờ
+
+| Attribute | Default | Description |
+| --- | --- | --- |
+| `subtitle` | `Tiêu chuẩn` | Text above the price |
+| `price` | | Price in VNĐ, digits only |
+| `session` | `1` | Number of sessions |
+| `hours` | `1` | Hours per session, for example `1.5` |
+| `gap` | `1.6rem` | Space between the lines |
+| `padding` | | CSS padding |
+| `class` | | Extra CSS class |
+| `visibility` | | A Flatsome visibility class such as `hide-for-small` |
+
+### Good to know
+
+- Write the price without separators. `1,000,000` is read as `1`.
+- The price line is left out when the price is empty or `0`.
+- Fewer than 1 session or 1 hour is counted as 1.
+- The text around the numbers is in Vietnamese: `học viên` (student), `buổi` (session) and `giờ` (hour). The currency is always VNĐ.
 
 ## Changelog
 
 ### 1.0.0
-- Initial release
-- Added basic budget display functionality
-- Integrated with Flatsome UX Builder
-- Added customization options
 
-## Credits
+- Initial release.
 
-Developed by Van Nam - [WP Mastery Now](https://wpmasterynow.com)
+## Author
+
+Hoang Nam (https://github.com/vannamhh)
 
 ## License
 
-This project is licensed under the GPL v2 or later.
+GPL-2.0-or-later. See [LICENSE](LICENSE).
